@@ -1,0 +1,85 @@
+﻿<Page x:Class="AIS_PR23103_Syrenova_18.AddEditEmployeePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Добавление/Редактирование сотрудника">
+
+    <Grid Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="txtTitle" 
+                   Grid.Row="0"
+                   Text="Добавление сотрудника" 
+                   FontSize="24" 
+                   FontWeight="Bold"
+                   Margin="0,0,0,20"/>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="200"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" Margin="0,0,20,0">
+                <TextBlock Text="Фамилия:" FontWeight="Bold" Margin="0,0,0,5"/>
+                <TextBox x:Name="txtLastName" Height="30" Padding="5" Margin="0,0,0,10"/>
+
+                <TextBlock Text="Имя:" FontWeight="Bold" Margin="0,0,0,5"/>
+                <TextBox x:Name="txtFirstName" Height="30" Padding="5" Margin="0,0,0,10"/>
+
+                <TextBlock Text="Отчество:" FontWeight="Bold" Margin="0,0,0,5"/>
+                <TextBox x:Name="txtMiddleName" Height="30" Padding="5" Margin="0,0,0,10"/>
+
+                <TextBlock Text="Email:" FontWeight="Bold" Margin="0,0,0,5"/>
+                <TextBox x:Name="txtEmail" Height="30" Padding="5" Margin="0,0,0,10"/>
+
+                <TextBlock Text="Логин:" FontWeight="Bold" Margin="0,0,0,5"/>
+                <TextBox x:Name="txtLogin" Height="30" Padding="5" Margin="0,0,0,10"/>
+
+                <TextBlock Text="Пароль:" FontWeight="Bold" Margin="0,0,0,5"/>
+                <PasswordBox x:Name="pwdPassword" Height="30" Padding="5" Margin="0,0,0,10"/>
+
+                <TextBlock Text="Статус:" FontWeight="Bold" Margin="0,0,0,5"/>
+                <ComboBox x:Name="cmbStatus" Height="30" Margin="0,0,0,10"/>
+
+                <TextBlock Text="Специальность:" FontWeight="Bold" Margin="0,0,0,5"/>
+                <ComboBox x:Name="cmbSpecialty" Height="30" Margin="0,0,0,10"/>
+
+                <TextBlock Text="Роль:" FontWeight="Bold" Margin="0,0,0,5"/>
+                <ComboBox x:Name="cmbRole" Height="30" Margin="0,0,0,10"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1">
+                <TextBlock Text="Фото:" FontWeight="Bold" Margin="0,0,0,5"/>
+                <Border BorderBrush="Gray" BorderThickness="1" Height="180" Margin="0,0,0,10">
+                    <Image x:Name="imgPhoto" Stretch="Uniform"/>
+                </Border>
+                <Button Content="Выбрать фото" 
+                        Height="30" 
+                        Click="BtnSelectPhoto_Click"
+                        Margin="0,0,0,5"/>
+                <TextBlock x:Name="txtPhotoPath" 
+                           TextWrapping="Wrap" 
+                           FontSize="10" 
+                           Foreground="Gray"/>
+            </StackPanel>
+        </Grid>
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+            <Button Content="Назад" 
+                    Width="120" 
+                    Height="40" 
+                    Margin="0,0,10,0"
+                    Click="BtnBack_Click"/>
+            <Button Content="Сохранить" 
+                    Width="150" 
+                    Height="40" 
+                    Background="#28A745" 
+                    Foreground="White" 
+                    FontWeight="Bold"
+                    Click="BtnSave_Click"/>
+        </StackPanel>
+    </Grid>
+</Page>

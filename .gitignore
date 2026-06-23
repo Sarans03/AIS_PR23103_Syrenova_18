@@ -1,0 +1,29 @@
+# Папки сборки
+bin/
+obj/
+
+# Настройки Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# NuGet пакеты
+packages/
+*.nupkg
+
+# Файлы Entity Framework (если есть)
+*.edmx.diagram
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# Фотографии сотрудников (если не хочешь их в репо)
+*/Photos/
+*.jpg
+*.png
+
+# Excel файлы
+*.xlsx

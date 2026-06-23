@@ -1,0 +1,9 @@
+﻿<Application x:Class="AIS_PR23103_Syrenova_18.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:AIS_PR23103_Syrenova_18"
+             StartupUri="AuthorizationWindow.xaml">
+    <Application.Resources>
+         
+    </Application.Resources>
+</Application>

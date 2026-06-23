@@ -1,0 +1,91 @@
+﻿<Page x:Class="AIS_PR23103_Syrenova_18.EmployeeListPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Список сотрудников">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Список сотрудников" 
+                   Grid.Row="0"
+                   FontSize="24" 
+                   FontWeight="Bold"
+                   Margin="0,0,0,15"/>
+
+        <Grid Grid.Row="1" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBox x:Name="txtSearch" 
+                     Grid.Column="0"
+                     Height="35"
+                     Padding="5"
+                     Margin="0,0,10,0"
+                     FontSize="14"
+                     TextChanged="TxtSearch_TextChanged"/>
+
+            <Button Grid.Column="1"
+                    Content="Экспорт в Excel"
+                    Width="150"
+                    Height="35"
+                    Margin="0,0,10,0"
+                    Click="BtnExportToExcel_Click"/>
+
+            <Button Grid.Column="2"
+                    Content="➕ Добавить"
+                    Width="130"
+                    Height="35"
+                    Margin="0,0,10,0"
+                    Background="#28A745"
+                    Foreground="White"
+                    FontWeight="Bold"
+                    Click="BtnAddEmployee_Click"/>
+
+            <Button Grid.Column="3"
+                    Content="🗑 Удалить"
+                    Width="110"
+                    Height="35"
+                    Background="#DC3545"
+                    Foreground="White"
+                    FontWeight="Bold"
+                    Click="BtnDeleteEmployee_Click"/>
+        </Grid>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,0,0,10">
+            <TextBlock Text="Фильтр по статусу:" VerticalAlignment="Center" Margin="0,0,10,0" FontWeight="Bold"/>
+            <ComboBox x:Name="cmbFilterStatus" 
+                      Width="200" 
+                      Height="30"
+                      SelectionChanged="CmbFilterStatus_SelectionChanged">
+                <ComboBoxItem Content="Все" IsSelected="True"/>
+            </ComboBox>
+        </StackPanel>
+
+        <DataGrid x:Name="dgEmployees" 
+                  Grid.Row="3"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  SelectionMode="Single"
+                  CanUserAddRows="False"
+                  MouseDoubleClick="DgEmployees_MouseDoubleClick">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Фамилия" Binding="{Binding LastName}" Width="140"/>
+                <DataGridTextColumn Header="Имя" Binding="{Binding FirstName}" Width="120"/>
+                <DataGridTextColumn Header="Отчество" Binding="{Binding MiddleName}" Width="140"/>
+                <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="200"/>
+                <DataGridTextColumn Header="Статус" Binding="{Binding Statuses.StatusName}" Width="100"/>
+                <DataGridTextColumn Header="Специальность" Binding="{Binding Specialties.SpecialtyName}" Width="150"/>
+                <DataGridTextColumn Header="Роль" Binding="{Binding Roles.RoleName}" Width="120"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Page>
